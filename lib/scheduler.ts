@@ -46,8 +46,6 @@ function addDays(d: Date, n: number) {
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 }
 
-// Turns "Weeks 8-12: binary search trees, balanced trees (AVL, red-black), BFS and DFS"
-// into separate topics. Commas inside parentheses stay with their topic.
 export function splitTopics(topics: string[]): string[] {
     const out: string[] = [];
     const seen = new Set<string>();

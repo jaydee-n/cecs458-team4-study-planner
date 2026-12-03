@@ -11,6 +11,8 @@
   "dependencies": {
     "@fullcalendar/react": "^7.1.4",
     "@google/genai": "^3.1.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",

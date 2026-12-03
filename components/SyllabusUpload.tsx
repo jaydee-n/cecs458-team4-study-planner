@@ -6,29 +6,46 @@ import type { Syllabus } from "@/lib/schemas";
 export default function SyllabusUpload({
     onExtracted,
 }: {
-    onExtracted: (s: Syllabus, fileName: string) => void;
+    onExtracted: (s: Syllabus, file: File) => Promise<void>;
 }) {
-    const [loading, setLoading] = useState(false);
+    const [phase, setPhase] = useState<"idle" | "reading" | "saving">("idle");
     const [error, setError] = useState<string | null>(null);
+    const loading = phase !== "idle";
 
     async function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-        const file = e.target.files?.[0];
+        const input = e.target;
+        const file = input.files?.[0];
         if (!file) return;
 
-        setLoading(true);
+        setPhase("reading");
         setError(null);
         try {
             const body = new FormData();
             body.append("file", file);
             const res = await fetch("/api/extract-syllabus", { method: "POST", body });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error ?? "Upload failed.");
-            onExtracted(data, file.name);
+
+            const text = await res.text();
+            let data: any = null;
+            try {
+                data = text ? JSON.parse(text) : null;
+            } catch {
+                // response wasn't JSON
+            }
+
+            if (!res.ok) {
+                throw new Error(
+                    data?.error ??
+                    `Server error (${res.status}). Check the terminal running npm run dev.`
+                );
+            }
+
+            setPhase("saving");
+            await onExtracted(data, file);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Something went wrong.");
         } finally {
-            setLoading(false);
-            e.target.value = "";
+            setPhase("idle");
+            input.value = "";
         }
     }
 
@@ -38,7 +55,11 @@ export default function SyllabusUpload({
                 className={`block cursor-pointer rounded-lg px-4 py-2.5 text-center text-white ${loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
                     }`}
             >
-                {loading ? "Reading syllabus..." : "Upload Documents"}
+                {phase === "reading"
+                    ? "Reading syllabus..."
+                    : phase === "saving"
+                        ? "Saving..."
+                        : "Upload Documents"}
                 <input
                     type="file"
                     accept="application/pdf"

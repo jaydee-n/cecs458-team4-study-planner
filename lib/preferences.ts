@@ -11,7 +11,6 @@ export const DAYS = [
 export type Day = (typeof DAYS)[number];
 export type TimeOfDay = "morning" | "afternoon" | "night";
 
-// Hours on a 24-hour clock, e.g. start: 13, end: 15 means 1 PM to 3 PM.
 export type Timeframe = { start: number; end: number };
 
 export type StudyPreferences = {
@@ -52,7 +51,6 @@ export function formatTimeframe(f: Timeframe): string {
     return `${formatHour(f.start)} – ${formatHour(f.end)}`;
 }
 
-// Blocks that are `hours` long, inside the chosen part of the day.
 export function generateTimeframes(
     hours: number,
     timeOfDay: TimeOfDay
@@ -99,6 +97,6 @@ export function savePreferences(prefs: StudyPreferences) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch {
-        // storage unavailable (private window, etc.); the app still works
+        // storage unavailable (private window, etc.)
     }
 }

@@ -22,10 +22,10 @@ function weekdayOf(date: string): Day {
 // student's availability for that weekday, and must not overlap another session.
 export function validatePlan(
     sessions: PlannedSession[],
-    opts: { examDate: string; prefs: StudyPreferences}
+    opts: { examDate: string; prefs: StudyPreferences }
 ): PlanCheck {
     const issues: string[] = [];
-    
+
     for (const s of sessions) {
         const label = `${s.date} ${s.start}:00-${s.end}:00`;
 
