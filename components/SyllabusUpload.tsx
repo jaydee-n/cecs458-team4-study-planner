@@ -52,8 +52,11 @@ export default function SyllabusUpload({
     return (
         <div className="flex flex-col gap-2">
             <label
-                className={`block cursor-pointer rounded-lg px-4 py-2.5 text-center text-white ${loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
-                    }`}
+                className={`block rounded-xl px-4 py-3 text-center text-sm font-semibold transition ${
+                    loading
+                        ? "cursor-wait bg-gray-200 text-gray-500"
+                        : "cursor-pointer border-2 border-dashed border-brand/50 bg-white text-brand hover:border-brand hover:bg-sky"
+                }`}
             >
                 {phase === "reading"
                     ? "Reading syllabus..."

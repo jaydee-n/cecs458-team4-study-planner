@@ -39,22 +39,22 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="flex min-h-screen items-center justify-center p-4">
+        <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-gradient-to-br from-sky via-lilac/60 to-rose/50 p-4">
+            <h1 className="text-4xl font-bold text-ink">AI Study Planner</h1>
             <form
                 onSubmit={submit}
-                className="w-full max-w-sm space-y-4 rounded-xl border p-6 text-gray-900"
+                className="w-full max-w-sm space-y-4 rounded-2xl border border-mist/50 bg-white p-8 text-ink shadow-lg shadow-brand/10"
             >
-                <h1 className="text-2xl font-bold">
+                <h2 className="text-2xl font-bold">
                     {mode === "login" ? "Log in" : "Create account"}
-                </h1>
-
+                </h2>
                 <input
                     type="email"
                     required
                     placeholder="Email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-lg border px-3 py-2"
+                    className="w-full rounded-xl border border-mist px-3.5 py-2.5 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
                 <input
                     type="password"
@@ -63,7 +63,7 @@ export default function LoginPage() {
                     placeholder="Password (6+ characters)"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-lg border px-3 py-2"
+                    className="w-full rounded-xl border border-mist px-3.5 py-2.5 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
 
                 {error && <p className="text-sm text-red-600">{error}</p>}
@@ -72,14 +72,14 @@ export default function LoginPage() {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="w-full rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:bg-gray-400"
+                    className="w-full rounded-xl bg-brand px-4 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:cursor-wait disabled:bg-gray-300"
                 >
                     {loading ? "Please wait..." : mode === "login" ? "Log in" : "Sign up"}
                 </button>
 
                 <button
                     type="button"
-                    className="w-full text-sm text-blue-600 hover:underline"
+                    className="w-full text-sm font-medium text-brand hover:underline"
                     onClick={() => setMode(mode === "login" ? "signup" : "login")}
                 >
                     {mode === "login"

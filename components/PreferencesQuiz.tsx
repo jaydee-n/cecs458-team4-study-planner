@@ -35,7 +35,7 @@ function noneSkipped(): Record<Day, boolean> {
 
 const optionClass = (selected: boolean) =>
     `w-full rounded-lg border px-4 py-2.5 text-left text-sm transition ${selected
-        ? "border-blue-600 bg-blue-50 text-blue-700"
+        ? "border-brand bg-sky text-brand-dark"
         : "border-gray-300 bg-white text-gray-800 hover:bg-gray-50"
     }`;
 
@@ -241,7 +241,7 @@ export default function PreferencesQuiz({
 
                     {step < TOTAL_STEPS - 1 ? (
                         <button
-                            className="rounded-lg bg-blue-600 px-5 py-2 text-sm text-white hover:bg-blue-700 disabled:bg-gray-300"
+                            className="rounded-lg bg-brand px-5 py-2 text-sm text-white hover:bg-brand-dark disabled:bg-gray-300"
                             disabled={!canNext}
                             onClick={() => setStep((s) => s + 1)}
                         >
