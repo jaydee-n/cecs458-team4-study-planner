@@ -9,6 +9,7 @@ import interactionPlugin from "@fullcalendar/react/interaction";
 
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
+import "@fullcalendar/react/themes/classic/palette.css";
 
 import SyllabusUpload from "./SyllabusUpload";
 import PreferencesQuiz from "./PreferencesQuiz";
@@ -345,7 +346,7 @@ export default function Calendar() {
                         {Object.keys(COLORS).map((type) => (
                             <div
                                 key={type}
-                                className="flex items-center gap-2 text-sm text-gray-700"
+                                className="flex items-center gap-2 text-sm text-ink/80"
                             >
                                 <span
                                     className="inline-block h-3 w-3 rounded-sm"
@@ -355,53 +356,56 @@ export default function Calendar() {
                             </div>
                         ))}
                     </div>
-
-                    {mounted ? (
-                        <FullCalendar
-                            colorScheme="light"
-                            plugins={[
-                                themePlugin,
-                                dayGridPlugin,
-                                timeGridPlugin,
-                                interactionPlugin,
-                            ]}
-                            initialView="dayGridMonth"
-                            headerToolbar={{
-                                left: "prev,next today",
-                                center: "title",
-                                right: "dayGridMonth,timeGridWeek",
-                            }}
-                            events={calendarEvents}
-                            height={700}
-                            slotDuration="01:00:00"
-                            slotMinTime="06:00:00"
-                            slotMaxTime="24:00:00"
-                            nowIndicator
-                            eventClick={(info) => {
-                                setPlanMessage(null);
-                                setSelectedId(info.event.id);
-                            }}
-                            eventMouseEnter={(info) => {
-                                info.el.style.cursor = "pointer";
-                                info.el.style.filter = "brightness(1.15)";
-                                setHovered({
-                                    id: info.event.id,
-                                    x: info.jsEvent.clientX,
-                                    y: info.jsEvent.clientY,
-                                });
-                            }}
-                            eventMouseLeave={(info) => {
-                                info.el.style.filter = "";
-                                setHovered(null);
-                            }}
-                        />
-                    ) : (
-                        <div className="h-[700px] rounded-lg border" />
-                    )}
+                    <div className="rounded-2xl border border-mist/50 bg-white p-4 shadow-sm">
+                        {mounted ? (
+                            <FullCalendar
+                                colorScheme="light"
+                                buttonClass="rounded-xl! px-4! font-semibold!"
+                                buttonGroupClass="gap-1"
+                                plugins={[
+                                    themePlugin,
+                                    dayGridPlugin,
+                                    timeGridPlugin,
+                                    interactionPlugin,
+                                ]}
+                                initialView="dayGridMonth"
+                                headerToolbar={{
+                                    left: "prev,next today",
+                                    center: "title",
+                                    right: "dayGridMonth,timeGridWeek",
+                                }}
+                                events={calendarEvents}
+                                height={700}
+                                slotDuration="01:00:00"
+                                slotMinTime="06:00:00"
+                                slotMaxTime="24:00:00"
+                                nowIndicator
+                                eventClick={(info) => {
+                                    setPlanMessage(null);
+                                    setSelectedId(info.event.id);
+                                }}
+                                eventMouseEnter={(info) => {
+                                    info.el.style.cursor = "pointer";
+                                    info.el.style.filter = "brightness(1.15)";
+                                    setHovered({
+                                        id: info.event.id,
+                                        x: info.jsEvent.clientX,
+                                        y: info.jsEvent.clientY,
+                                    });
+                                }}
+                                eventMouseLeave={(info) => {
+                                    info.el.style.filter = "";
+                                    setHovered(null);
+                                }}
+                            />
+                        ) : (
+                            <div className="h-[700px]" />
+                        )}
+                    </div>
                 </div>
 
                 {/* Uploaded files sidebar (1/4) */}
-                <aside className="rounded-lg border p-4 text-gray-900 lg:col-span-1">
+                <aside className="rounded-2xl border border-mist/50 bg-white p-4 text-ink shadow-sm lg:col-span-1">
                     <p className="mb-3 font-semibold">Uploaded files</p>
 
                     <div className="mb-4">
@@ -423,7 +427,7 @@ export default function Calendar() {
                                     (e) => e.fileId === f.id && e.type !== "study"
                                 ).length;
                                 return (
-                                    <li key={f.id} className="rounded-lg border p-3">
+                                    <li key={f.id} className="rounded-xl bg-sky p-3">
                                         <p className="break-words text-sm font-medium">{f.name}</p>
                                         <p className="text-xs text-gray-600">{f.course}</p>
                                         <p className="text-xs text-gray-600">
@@ -431,7 +435,7 @@ export default function Calendar() {
                                         </p>
                                         <div className="mt-2 flex gap-4">
                                             <button
-                                                className="text-xs text-blue-600 hover:underline disabled:text-gray-400"
+                                                className="text-xs text-brand-dark hover:underline disabled:text-gray-400"
                                                 disabled={openingId === f.id}
                                                 onClick={() => viewFile(f)}
                                             >
@@ -452,14 +456,14 @@ export default function Calendar() {
 
                     {/* Study preferences summary */}
                     {prefs && (
-                        <div className="mt-5 border-t pt-4">
+                        <div className="mt-5 rounded-xl bg-rose/40 p-3">
                             <p className="text-sm font-medium">Study preferences</p>
-                            <p className="text-xs text-gray-600">
+                            <p className="text-xs text-ink">
                                 {prefs.hoursPerDay} {prefs.hoursPerDay === 1 ? "hour" : "hours"}{" "}
                                 per day · {TIME_RANGES[prefs.timeOfDay].label}
                             </p>
                             <button
-                                className="mt-2 text-xs text-blue-600 hover:underline"
+                                className="mt-2 text-xs text-brand hover:underline"
                                 onClick={() => setShowQuiz(true)}
                             >
                                 Edit
@@ -472,21 +476,21 @@ export default function Calendar() {
             {/* Hover tooltip */}
             {hoveredEvent && hovered && !selected && (
                 <div
-                    className="pointer-events-none fixed z-40 max-w-xs rounded-lg bg-gray-900 px-3 py-2 text-xs text-white shadow-lg"
+                    className="pointer-events-none fixed z-40 max-w-xs rounded-xl border border-mist/60 bg-white px-3 py-2 text-xs text-ink shadow-lg shadow-brand/10"
                     style={{ left: hovered.x + 12, top: hovered.y + 12 }}
                 >
                     <p className="font-semibold">{hoveredEvent.title}</p>
-                    <p className="text-gray-300">
+                    <p className="text-ink/70">
                         {hoveredEvent.course} ·{" "}
                         {LABELS[hoveredEvent.type] ?? hoveredEvent.type}
                     </p>
-                    <p className="text-gray-300">
+                    <p className="text-ink/70">
                         {hoveredEvent.date}
                         {timeText(hoveredEvent) ? ` · ${timeText(hoveredEvent)}` : ""}
                         {hoveredEvent.weight ? ` · ${hoveredEvent.weight}` : ""}
                     </p>
                     {hoveredEvent.topics.length > 0 && (
-                        <p className="mt-1 text-gray-400">
+                        <p className="mt-1 text-ink/60">
                             {hoveredEvent.topics.length} topic
                             {hoveredEvent.topics.length === 1 ? "" : "s"} · click for details
                         </p>
@@ -504,13 +508,13 @@ export default function Calendar() {
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="w-full max-w-md space-y-4 rounded-xl bg-white p-6 text-gray-900 shadow-xl"
+                        className="w-full max-w-md space-y-4 rounded-2xl border border-mist/50 bg-white p-6 text-ink shadow-xl"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <p className="text-lg font-semibold">{selected.title}</p>
-                                <p className="text-sm text-gray-600">
+                                <p className="text-sm text-ink/70">
                                     {selected.course} ·{" "}
                                     {LABELS[selected.type] ?? selected.type} · {selected.date}
                                     {timeText(selected) ? ` · ${timeText(selected)}` : ""}
@@ -519,7 +523,7 @@ export default function Calendar() {
                             </div>
                             <button
                                 aria-label="Close"
-                                className="rounded p-1 text-gray-500 hover:bg-gray-100"
+                                className="rounded p-1 text-ink/60 hover:bg-sky"
                                 onClick={() => setSelectedId(null)}
                             >
                                 ✕
@@ -531,7 +535,7 @@ export default function Calendar() {
                                 <p className="text-sm font-medium">
                                     {selected.type === "study" ? "Topics to study" : "Likely topics"}
                                 </p>
-                                <ul className="list-disc pl-5 text-sm text-gray-700">
+                                <ul className="list-disc pl-5 text-sm text-ink/80">
                                     {selected.topics.map((t, i) => (
                                         <li key={i}>{t}</li>
                                     ))}
@@ -542,14 +546,14 @@ export default function Calendar() {
                         {selected.note && (
                             <div>
                                 <p className="text-sm font-medium">Focus</p>
-                                <p className="text-sm text-gray-700">{selected.note}</p>
+                                <p className="text-sm text-ink/80">{selected.note}</p>
                             </div>
                         )}
 
                         {STUDY_PLAN_TYPES.includes(selected.type) && (
                             <div className="space-y-2">
                                 <button
-                                    className="w-full rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700 disabled:bg-gray-400"
+                                    className="w-full rounded-xl bg-brand px-4 py-2.5 font-semibold text-white hover:bg-brand-dark disabled:bg-gray-400"
                                     disabled={planning}
                                     onClick={() => handleBuildPlan(selected)}
                                 >
@@ -578,23 +582,23 @@ export default function Calendar() {
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white text-gray-900 shadow-xl"
+                        className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-xl"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between gap-4 border-b px-4 py-3">
+                        <div className="flex items-center justify-between gap-4 border-b border-mist/50 px-4 py-3">
                             <p className="min-w-0 truncate font-semibold">{viewing.name}</p>
                             <div className="flex shrink-0 items-center gap-3">
                                 <a
                                     href={viewing.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-sm text-blue-600 hover:underline"
+                                    className="text-sm text-brand hover:underline"
                                 >
                                     Open in new tab
                                 </a>
                                 <button
                                     aria-label="Close"
-                                    className="rounded p-1 text-gray-500 hover:bg-gray-100"
+                                    className="rounded p-1 text-ink/60 hover:bg-sky"
                                     onClick={() => setViewing(null)}
                                 >
                                     ✕

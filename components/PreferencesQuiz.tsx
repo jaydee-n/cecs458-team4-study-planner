@@ -34,9 +34,9 @@ function noneSkipped(): Record<Day, boolean> {
 }
 
 const optionClass = (selected: boolean) =>
-    `w-full rounded-lg border px-4 py-2.5 text-left text-sm transition ${selected
-        ? "border-blue-600 bg-blue-50 text-blue-700"
-        : "border-gray-300 bg-white text-gray-800 hover:bg-gray-50"
+    `w-full rounded-xl border px-4 py-2.5 text-left text-sm transition ${selected
+        ? "border-brand bg-sky font-semibold text-brand-dark"
+        : "border-mist bg-white text-ink hover:bg-sky/50"
     }`;
 
 export default function PreferencesQuiz({
@@ -124,16 +124,16 @@ export default function PreferencesQuiz({
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-lg space-y-5 rounded-xl bg-white p-6 text-gray-900 shadow-xl"
+                className="w-full max-w-lg space-y-5 rounded-2xl bg-white p-6 text-ink shadow-xl"
             >
                 <div className="flex items-center justify-between">
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-ink/60">
                         Step {step + 1} of {TOTAL_STEPS}
                     </p>
                     {onDismiss && (
                         <button
                             aria-label="Close"
-                            className="rounded p-1 text-gray-500 hover:bg-gray-100"
+                            className="rounded p-1 text-ink/60 hover:bg-sky"
                             onClick={onDismiss}
                         >
                             ✕
@@ -173,7 +173,7 @@ export default function PreferencesQuiz({
                                         onClick={() => chooseTime(t)}
                                     >
                                         {TIME_RANGES[t].label}{" "}
-                                        <span className="text-gray-500">
+                                        <span className="text-ink/60">
                                             ({formatHour(TIME_RANGES[t].start)} –{" "}
                                             {formatHour(TIME_RANGES[t].end)})
                                         </span>
@@ -189,7 +189,7 @@ export default function PreferencesQuiz({
                     <div className="space-y-3">
                         <div>
                             <p className="text-xl font-semibold">{currentDay}</p>
-                            <p className="text-sm text-gray-600">
+                            <p className="text-sm text-ink/70">
                                 {step === 1
                                     ? "Great! Please select the timeframes you'd like to study, then press Next."
                                     : "Select the timeframes you'd like to study."}
@@ -223,7 +223,7 @@ export default function PreferencesQuiz({
                         <p className="text-xl font-semibold">
                             Great! Begin uploading key dates now.
                         </p>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-ink/70">
                             Your study preferences are saved. You can change them any time
                             from the sidebar.
                         </p>
@@ -232,7 +232,7 @@ export default function PreferencesQuiz({
 
                 <div className="flex items-center justify-between pt-2">
                     <button
-                        className="rounded-lg px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 disabled:invisible"
+                        className="rounded-xl px-4 py-2 text-sm text-ink/70 hover:bg-sky disabled:invisible"
                         disabled={step === 0}
                         onClick={() => setStep((s) => s - 1)}
                     >
@@ -241,7 +241,7 @@ export default function PreferencesQuiz({
 
                     {step < TOTAL_STEPS - 1 ? (
                         <button
-                            className="rounded-lg bg-blue-600 px-5 py-2 text-sm text-white hover:bg-blue-700 disabled:bg-gray-300"
+                            className="rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark disabled:bg-gray-300"
                             disabled={!canNext}
                             onClick={() => setStep((s) => s + 1)}
                         >
@@ -249,7 +249,7 @@ export default function PreferencesQuiz({
                         </button>
                     ) : (
                         <button
-                            className="rounded-lg bg-green-600 px-5 py-2 text-sm text-white hover:bg-green-700"
+                            className="rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
                             onClick={finish}
                         >
                             Go to calendar
