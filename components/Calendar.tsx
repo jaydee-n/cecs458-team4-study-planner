@@ -508,13 +508,13 @@ export default function Calendar() {
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="w-full max-w-md space-y-4 rounded-xl bg-white p-6 text-ink shadow-xl"
+                        className="w-full max-w-md space-y-4 rounded-2xl border border-mist/50 bg-white p-6 text-ink shadow-xl"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <p className="text-lg font-semibold">{selected.title}</p>
-                                <p className="text-sm text-gray-600">
+                                <p className="text-sm text-ink/70">
                                     {selected.course} ·{" "}
                                     {LABELS[selected.type] ?? selected.type} · {selected.date}
                                     {timeText(selected) ? ` · ${timeText(selected)}` : ""}
@@ -523,7 +523,7 @@ export default function Calendar() {
                             </div>
                             <button
                                 aria-label="Close"
-                                className="rounded p-1 text-gray-500 hover:bg-gray-100"
+                                className="rounded p-1 text-ink/60 hover:bg-sky"
                                 onClick={() => setSelectedId(null)}
                             >
                                 ✕
@@ -535,7 +535,7 @@ export default function Calendar() {
                                 <p className="text-sm font-medium">
                                     {selected.type === "study" ? "Topics to study" : "Likely topics"}
                                 </p>
-                                <ul className="list-disc pl-5 text-sm text-gray-700">
+                                <ul className="list-disc pl-5 text-sm text-ink/80">
                                     {selected.topics.map((t, i) => (
                                         <li key={i}>{t}</li>
                                     ))}
@@ -546,14 +546,14 @@ export default function Calendar() {
                         {selected.note && (
                             <div>
                                 <p className="text-sm font-medium">Focus</p>
-                                <p className="text-sm text-gray-700">{selected.note}</p>
+                                <p className="text-sm text-ink/80">{selected.note}</p>
                             </div>
                         )}
 
                         {STUDY_PLAN_TYPES.includes(selected.type) && (
                             <div className="space-y-2">
                                 <button
-                                    className="w-full rounded-lg bg-brand px-4 py-2 text-white hover:bg-brand-dark disabled:bg-gray-400"
+                                    className="w-full rounded-xl bg-brand px-4 py-2.5 font-semibold text-white hover:bg-brand-dark disabled:bg-gray-400"
                                     disabled={planning}
                                     onClick={() => handleBuildPlan(selected)}
                                 >
@@ -582,10 +582,10 @@ export default function Calendar() {
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white text-gray-900 shadow-xl"
+                        className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-xl"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between gap-4 border-b px-4 py-3">
+                        <div className="flex items-center justify-between gap-4 border-b border-mist/50 px-4 py-3">
                             <p className="min-w-0 truncate font-semibold">{viewing.name}</p>
                             <div className="flex shrink-0 items-center gap-3">
                                 <a
@@ -598,7 +598,7 @@ export default function Calendar() {
                                 </a>
                                 <button
                                     aria-label="Close"
-                                    className="rounded p-1 text-gray-500 hover:bg-gray-100"
+                                    className="rounded p-1 text-ink/60 hover:bg-sky"
                                     onClick={() => setViewing(null)}
                                 >
                                     ✕

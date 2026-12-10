@@ -58,6 +58,9 @@ export default function SyllabusUpload({
                         : "cursor-pointer border-2 border-dashed border-brand/50 bg-white text-brand hover:border-brand hover:bg-sky"
                 }`}
             >
+                {loading && (
+                    <span className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-gray-400 border-t-transparent align-[-2px] motion-reduce:animate-none" />
+                )}
                 {phase === "reading"
                     ? "Reading syllabus..."
                     : phase === "saving"
